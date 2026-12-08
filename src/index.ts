@@ -163,7 +163,7 @@ const generateMultiThread = async (): Promise<TokenResult> => {
 	}
 };
 
-const generate = generateMultiThread;
+const generate = generateSingleThread;
 
 const getLatestTokens = async (forceUpdate = false): Promise<TokenResult> => {
 	const now = Date.now();
@@ -218,9 +218,12 @@ const startServer = async () => {
 	});
 
 	fastify.get("/token", async (request, reply) => {
-		const tokens = await getLatestTokens();
-		return tokens;
-	});
+	const tokens = await getLatestTokens();
+	return {
+		visitor_data: tokens.visitorData,
+		po_token: tokens.poToken,
+	};
+});
 
 	fastify.get("/", async (request, reply) => {
 		reply.header("Content-Type", "text/html");
