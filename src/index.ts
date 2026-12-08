@@ -217,13 +217,11 @@ const startServer = async () => {
 		};
 	});
 
-	fastify.get("/token", async (request, reply) => {
-	const tokens = await getLatestTokens();
-	return {
-		visitor_data: tokens.visitorData,
-		po_token: tokens.poToken,
-	};
-});
+		fastify.get("/token", async (request, reply) => {
+		const tokens = await getLatestTokens();
+		return tokens;
+	});
+
 
 	fastify.get("/", async (request, reply) => {
 		reply.header("Content-Type", "text/html");
